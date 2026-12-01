@@ -1,71 +1,96 @@
-# 🛡️ Network Intrusion Detection System (NIDS)
+# Network Intrusion Detection System (NIDS)
 
-![Python](https://img.shields.io/badge/Python-3.9+-blue?style=for-the-badge&logo=python&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
-![Machine Learning](https://img.shields.io/badge/Machine_Learning-FF9900?style=for-the-badge)
-![Cybersecurity](https://img.shields.io/badge/Cybersecurity-000000?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python) ![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B) ![ML](https://img.shields.io/badge/ML-KNN%20%7C%20Naive%20Bayes%20%7C%20K--Means-success) ![Domain](https://img.shields.io/badge/Domain-Cybersecurity-black)
 
-## 📌 Overview
-The **Network Intrusion Detection System (NIDS)** is an interactive web-based dashboard built to analyze network traffic and detect potential security threats. Leveraging various **Machine Learning algorithms** (including K-Means, Naive Bayes, and K-Nearest Neighbors), this Streamlit application evaluates and classifies network anomalies, providing an intuitive interface for monitoring network health and identifying malicious activities.
-## Project contents
+An interactive Streamlit project for exploring network-traffic classification and anomaly detection using the **UNSW-NB15** dataset. The repository includes K-Means, K-Nearest Neighbors and Naive Bayes experiments, model-training code and a dashboard.
 
-- `app.py` - Streamlit application to interact with the trained models.
-- `train_and_save_models.py` - Script to train models and save them to the `models/` folder.
-- `requirements.txt` - Python package dependencies required to run the project.
-- `models/` - Directory containing serialized model files produced by training.
-- `UNSW_NB15_training-set.csv` - Training dataset (UNSW-NB15).
-- `UNSW_NB15_testing-set.csv` - Testing dataset (UNSW-NB15).
-- Jupyter notebooks:
-  - `1_kmeans_clustering.ipynb`
-  - `2_knn_classification.ipynb`
-  - `3_naive_bayes_classification.ipynb`
-  - `comparison.ipynb`
+## Project components
+- `app.py` — Streamlit interface.
+- `train_and_save_models.py` — model training and serialization.
+- `requirements.txt` — Python dependencies.
+- `models/` — saved model artifacts, if present.
+- `UNSW_NB15_training-set.csv` and `UNSW_NB15_testing-set.csv` — dataset files.
+- Notebooks for K-Means, KNN, Naive Bayes and model comparison.
 
+## Workflow
 
-## Quick start
+```mermaid
+flowchart TD
+ A[UNSW-NB15 traffic records] --> B[Preprocessing and feature preparation]
+ B --> C[Model training or loading]
+ C --> D[KNN classification]
+ C --> E[Naive Bayes classification]
+ C --> F[K-Means clustering]
+ D --> G[Prediction and evaluation]
+ E --> G
+ F --> G
+ G --> H[Streamlit dashboard]
+ H --> I[Analyst reviews results]
+```
 
-1. Create and activate a Python virtual environment (recommended):
+## Requirements
+- Python 3.9+ (confirm compatibility with pinned dependencies).
+- Dataset files in the paths expected by the scripts.
+- Saved model files, or run the training script first.
+
+## Install
+
+```bash
+git clone https://github.com/M-Abdullah-Shahzad/Network-Intrusion-Detection-System.git
+cd Network-Intrusion-Detection-System
+python -m venv .venv
+```
+
+Activate:
 
 ```powershell
-python -m venv .venv
+# Windows PowerShell
 .\.venv\Scripts\Activate.ps1
 ```
 
-2. Install dependencies:
+```bash
+# macOS/Linux
+source .venv/bin/activate
+```
 
-```powershell
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
 ```
 
-3. Train models (optional if pre-trained models exist in `models/`):
+## Train and run
 
-```powershell
+If model artifacts are not already available:
+
+```bash
 python train_and_save_models.py
 ```
 
-4. Run the Streamlit application:
+Launch the dashboard:
 
-```powershell
+```bash
 streamlit run app.py
 ```
 
-## Notes and recommendations
+## Test and validation checklist
 
-- The training scripts may take significant time depending on available CPU and data size. Use a subset of the data for quick experiments.
-- Review `requirements.txt` and pin versions if reproducible environments are required.
-- Keep the `models/` directory in `.gitignore` for large files if you plan to store models in an external artifact store.
+No standalone test command is documented. Suggested checks:
 
-## Structure for contributions
+| Test | Expected result |
+|---|---|
+| Dataset loading | Training and test CSVs load from configured paths |
+| Preprocessing | Feature columns and encodings are consistent |
+| Training | Each configured estimator completes fitting |
+| Model persistence | Expected artifacts are written/read from `models/` |
+| Inference | Dashboard returns a prediction for valid input |
+| Evaluation | Confusion matrix and class metrics can be inspected |
+| Invalid input | Missing or malformed values are handled clearly |
 
-- Use branches for features: `feature/<name>`
-- Provide clear commit messages and tests for changed logic
+Do not report accuracy or detection rates unless reproduced using the held-out test set. Avoid training/evaluating on the same records.
 
-Below is the workflow of how network data is processed and evaluated by the ML models:
+## Security and limitations
+This is an educational ML demonstration, not a live network sensor or production intrusion prevention system. Dataset distributions may differ from real network traffic. False positives and false negatives require analyst review.
 
-```mermaid
-graph TD;
-    A[Network Traffic Data] -->|Import| B[Data Preprocessing];
-    B -->|Feature Extraction| C{Machine Learning Models};
-    C -->|Algorithm Evaluation| D[Anomaly Classification];
-    D -->|Results Display| E[Streamlit Dashboard];
-    E -->|Visual Analytics| F[User / Security Analyst]; 
+## License
+No license is declared.
